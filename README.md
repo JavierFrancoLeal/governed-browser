@@ -66,6 +66,33 @@ Exposed MCP tools:
 
 ---
 
+## Support Matrix (Field-Verified Only)
+
+| Environment | Verification Tier | Notes |
+| :--- | :--- | :--- |
+| **Google Antigravity (Gemini) & DeepSeek Harness (DSH)** | **Battle-Tested in Daily Production** | Playwright / CDP workflows using CLI + `MCP stdio` + `audit.jsonl` SHA-256 chain. |
+| **OpenAI Codex CLI & Node.js `>= 18` CLI** | **Battle-Tested in Daily Production** | Zero external dependencies (`npm test` `8/8` PASS, `0` LLM tokens). |
+| **Claude Code / Cursor / Gemini CLI & Other MCP Hosts** | **Experimental / Untested in Live Production** | Standard stdio MCP server (`src/mcp-server.mjs`); not run daily by the maintainer. |
+
+---
+
+## Field Evidence (Real Bugs Caught & Measured Savings)
+
+Documented in [`docs/ESSAY_THE_AGENT_NEVER_CLICKS_SEND.md`](./docs/ESSAY_THE_AGENT_NEVER_CLICKS_SEND.md) and compiled into `npm test` (`8/8` PASS, `0` LLM tokens):
+
+- **Multilingual Diacritic & False-Positive Hardening:** Eliminated French/Spanish false positives (`"Pays"` / `"Code postal"`) and macOS NFD diacritic bypasses (`"Déconnecter"`) via Unicode `NFD` normalization + word-boundary matching.
+- **Substring Downgrade Exploit Blocked:** Prevented convenience policy rules (e.g., `account -> GREEN`) from unlocking destructive buttons (`"Delete account"`) by requiring an exact normalized full-label match.
+- **Dual-Brain Runtime & Security Catches (`80abef8`, `a122aea`):** Cross-model audit caught a `const tier` reassignment `TypeError` on `YELLOW -> SEMI` one-time step approval, documented Chromium `Page.pdl`'s `grantUniveralAccess` quirk, and added value-driven secret redaction plus zero-width / dangerous `href` guards.
+
+---
+
+## When to Use This Tool
+
+- **Use `governed-browser` standalone** when an AI agent drives a browser and you want a code-level `RED` brake on `Send`/`Pay`/`Submit`/`Delete`/`Authorize` plus a tamper-evident SHA-256 `audit.jsonl` log.
+- **Use [`agent-governor`](https://github.com/JavierFrancoLeal/agent-governor)** if you want `governed-browser` integrated into the unified Stratum-0 repository governor and 3-brain coordinator.
+
+---
+
 ## Technical Essay
 
 Read the full engineering postmortem and design rationale in [**Why Browser Agents Need a Hard Commit Brake in Code, Not a Prompt**](docs/ESSAY_THE_AGENT_NEVER_CLICKS_SEND.md).
